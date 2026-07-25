@@ -114,7 +114,6 @@ export default function StoryPhase({ onComplete, audioEnabled }) {
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Loading Illustration...</span>
             </div>
           )}
-          <div className="story-image-overlay" />
         </div>
         
         <div className="story-text-section">
@@ -122,16 +121,9 @@ export default function StoryPhase({ onComplete, audioEnabled }) {
           <p className={`story-text ${textVis ? 'revealed' : ''}`}>{s.text}</p>
           
           <div className={`story-highlight ${hlVis ? 'visible' : ''}`}>
-            <span>✨</span>
+            <span>💡</span>
             <span className="story-highlight-text">{s.highlight}</span>
-            <span>✨</span>
-          </div>
-          
-          <div className="story-mascot">
-            <div className="mascot" style={{ width: 50, height: 50, fontSize: '1.4rem' }}>🤖</div>
-            <div className="speech-bubble" style={{ fontSize: '0.8rem', padding: '8px 14px', maxWidth: 180 }}>
-              {s.mascotText}
-            </div>
+            <span>💡</span>
           </div>
         </div>
       </div>

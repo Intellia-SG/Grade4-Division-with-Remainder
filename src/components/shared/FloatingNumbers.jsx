@@ -5,17 +5,17 @@ import React, { useState, useEffect } from 'react';
  */
 export default function FloatingNumbers() {
   const [particles, setParticles] = useState([]);
-  const symbols = ['÷', 'r', '19', '5', '3', '26', '3', '8', '23', '5', '4', '÷', '87', '43', '14', 'r'];
+  const symbols = ['2,314', '=', '45', '1,23', '234', '56', '🚀', '÷', 'r', '142', '24', '78', 'r = 3'];
 
   useEffect(() => {
-    const list = Array.from({ length: 15 }, (_, i) => ({
+    const list = Array.from({ length: 18 }, (_, i) => ({
       id: i,
       char: symbols[i % symbols.length],
-      x: Math.random() * 100,
-      y: 100 + Math.random() * 10, // start below screen
-      delay: Math.random() * -15, // staggered start times
-      duration: 15 + Math.random() * 15,
-      size: 1.5 + Math.random() * 2,
+      x: Math.random() * 94 + 3,
+      delay: Math.random() * -20,
+      duration: 18 + Math.random() * 16,
+      size: 1.4 + Math.random() * 2.2,
+      opacity: 0.05 + Math.random() * 0.08,
     }));
     setParticles(list);
   }, []);
@@ -31,6 +31,7 @@ export default function FloatingNumbers() {
             animationDelay: `${p.delay}s`,
             animationDuration: `${p.duration}s`,
             fontSize: `${p.size}rem`,
+            opacity: p.opacity,
           }}
         >
           {p.char}

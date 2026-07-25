@@ -88,41 +88,85 @@ export async function getAudioUrl(text, style) {
   return fetchPromise;
 }
 
+export function stopNarration() {
+  playId++;
+  currentQueue = null;
+  if (typeof window !== 'undefined' && window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+  }
+  if (currentAudio) {
+    try {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    } catch (e) {}
+    currentAudio = null;
+  }
+  isSpeaking = false;
+}
+
 export function speak(text, enabled = true, style = 'statement') {
   return new Promise(async (resolve) => {
     if (!enabled || !text) { resolve(); return; }
 
-    playId++;
+    stopNarration();
     const currentPlayId = playId;
-    window.speechSynthesis?.cancel();
     isSpeaking = true;
 
     try {
       const audioUrl = await getAudioUrl(text, style);
       if (currentPlayId !== playId) { isSpeaking = false; resolve(); return; }
 
-      if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+        currentAudio = null;
+      }
 
-      currentAudio = new Audio(audioUrl);
-      currentAudio.onended = () => { isSpeaking = false; resolve(); };
-      currentAudio.onerror = () => {
-        speakWithBrowserSpeech(text, style, currentPlayId).then(resolve);
+      const audio = new Audio(audioUrl);
+      currentAudio = audio;
+
+      audio.onended = () => {
+        if (playId === currentPlayId) {
+          isSpeaking = false;
+          if (currentAudio === audio) currentAudio = null;
+        }
+        resolve();
       };
-      await currentAudio.play();
+
+      audio.onerror = () => {
+        if (playId === currentPlayId) {
+          speakWithBrowserSpeech(text, style, currentPlayId).then(resolve);
+        } else {
+          resolve();
+        }
+      };
+
+      if (currentPlayId === playId) {
+        await audio.play();
+      } else {
+        resolve();
+      }
     } catch (error) {
-      speakWithBrowserSpeech(text, style, currentPlayId).then(resolve);
+      if (currentPlayId === playId) {
+        speakWithBrowserSpeech(text, style, currentPlayId).then(resolve);
+      } else {
+        resolve();
+      }
     }
   });
 }
 
 function speakWithBrowserSpeech(text, style, currentPlayId) {
   return new Promise((resolve) => {
-    if (!window.speechSynthesis) {
-      isSpeaking = false;
+    if (currentPlayId !== playId || typeof window === 'undefined' || !window.speechSynthesis) {
+      if (playId === currentPlayId) isSpeaking = false;
       resolve();
       return;
     }
-    
+
+    try {
+      window.speechSynthesis.cancel();
+    } catch (e) {}
+
     const settings = SPEECH_STYLES[style] || SPEECH_STYLES.statement;
     const utterance = new SpeechSynthesisUtterance(text);
     
@@ -150,7 +194,11 @@ function speakWithBrowserSpeech(text, style, currentPlayId) {
       resolve();
     };
     
-    window.speechSynthesis.speak(utterance);
+    if (currentPlayId === playId) {
+      window.speechSynthesis.speak(utterance);
+    } else {
+      resolve();
+    }
   });
 }
 
@@ -178,6 +226,7 @@ export function preloadNarration(segments) {
 }
 
 export function narrate(segments, enabled = true) {
+  stopNarration();
   const queueId = Symbol('narration');
   currentQueue = queueId;
   let cancelled = false;
@@ -185,9 +234,7 @@ export function narrate(segments, enabled = true) {
   const cancel = () => {
     cancelled = true;
     if (currentQueue === queueId) {
-      window.speechSynthesis?.cancel();
-      isSpeaking = false;
-      currentQueue = null;
+      stopNarration();
     }
   };
 
@@ -206,7 +253,7 @@ export function narrate(segments, enabled = true) {
       }
 
       if (segment.text && segment.text.trim()) {
-        await speak(segment.text, true, segment.style);
+        await speak(segment.text, enabled, segment.style);
       }
 
       if (segment.pause > 0 && !cancelled && currentQueue === queueId) {
@@ -216,14 +263,6 @@ export function narrate(segments, enabled = true) {
   })();
 
   return { cancel, promise };
-}
-
-export function stopNarration() {
-  playId++;
-  currentQueue = null;
-  window.speechSynthesis?.cancel();
-  if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; }
-  isSpeaking = false;
 }
 
 // ─── Tone generation ──────────────────────

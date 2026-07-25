@@ -222,6 +222,7 @@ export default function App() {
             badges={badges}
             phaseComplete={phaseComplete}
             onStart={() => setPhase('wonder')}
+            onSelectPhase={(targetPhase) => setPhase(targetPhase)}
             onReset={handleResetProgress}
             audioEnabled={audioEnabled}
             setAudioEnabled={setAudioEnabled}
