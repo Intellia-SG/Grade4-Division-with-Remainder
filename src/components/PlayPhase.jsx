@@ -6,6 +6,7 @@ import { narrate, stopNarration, sounds } from '../utils/audio';
 import ArrayGroupingDiagram from './shared/ArrayGroupingDiagram';
 import LongDivisionDiagram from './shared/LongDivisionDiagram';
 import FeedbackOverlay from './shared/FeedbackOverlay';
+import ModalPopup from './shared/ModalPopup';
 
 const WORLDS = [
   { id: 0, name: 'Sweet Share 🍬', divisor: '3', desc: 'Sweets & Candy share-out', color: '#ffb703' },
@@ -47,9 +48,10 @@ export default function PlayPhase({
   const [feedback, setFeedback] = useState(null); // { isCorrect: boolean, explanation: string }
   const [showExplanationOnly, setShowExplanationOnly] = useState(false);
 
-  // Level Complete Modal
+  // Level Complete & Hint Modals
   const [levelComplete, setLevelComplete] = useState(false);
   const [newEarnedXP, setNewEarnedXP] = useState(0);
+  const [showHintModal, setShowHintModal] = useState(false);
   
   const questionBankRef = useRef(null);
   const narrationRef = useRef(null);
@@ -227,7 +229,7 @@ export default function PlayPhase({
     return (
       <div className="play-phase">
         <div className="play-header">
-          <h2 className="play-title">🎮 Play Phase</h2>
+          <h2 className="play-title">🎮 Practice Phase</h2>
           <p className="play-subtitle">Select a world to start your challenge. Score 5/10 (1 Star) to unlock the next world!</p>
         </div>
 
@@ -422,10 +424,11 @@ export default function PlayPhase({
               onClick={() => {
                 sounds.click();
                 setHintsUsed(prev => Math.min(prev + 1, 2));
+                setShowHintModal(true);
               }}
               disabled={hintsUsed >= 2}
             >
-              {hintsUsed === 0 ? 'Show Hint 💡' : hintsUsed === 1 ? 'Show Clue 🔑' : 'No more hints'}
+              {hintsUsed === 0 ? 'Show Hint 💡' : hintsUsed === 1 ? 'Show Clue 🔑' : 'View Hint 💡'}
             </button>
             
             {hintsUsed >= 1 && (
@@ -434,8 +437,8 @@ export default function PlayPhase({
               </div>
             )}
             {hintsUsed >= 2 && (
-              <div className="hint-text" style={{ color: 'var(--red-light)' }}>
-                🔑 {currentQuestion.hint2} (XP halved)
+              <div className="hint-text" style={{ color: 'var(--gold-light)' }}>
+                🔑 {currentQuestion.hint2}
               </div>
             )}
           </div>
@@ -453,12 +456,27 @@ export default function PlayPhase({
         </button>
       )}
 
+      {/* Hint Modal Popup */}
+      <ModalPopup
+        isOpen={showHintModal}
+        type="hint"
+        icon={hintsUsed >= 2 ? "🔑" : "💡"}
+        title={hintsUsed >= 2 ? "Extra Clue" : "Math Hint"}
+        message={hintsUsed >= 2 ? currentQuestion.hint2 : currentQuestion.hint1}
+        primaryBtnText="Got it! 👍"
+        onPrimary={() => setShowHintModal(false)}
+        onClose={() => setShowHintModal(false)}
+        audioText={hintsUsed >= 2 ? `Clue: ${currentQuestion.hint2}` : `Hint: ${currentQuestion.hint1}`}
+        audioEnabled={audioEnabled}
+      />
+
       {/* Correct/Incorrect Overlay */}
       {feedback && (
         <FeedbackOverlay
           isCorrect={feedback.isCorrect}
           explanation={feedback.explanation}
           onContinue={handleContinue}
+          audioEnabled={audioEnabled}
         />
       )}
     </div>

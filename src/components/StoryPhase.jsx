@@ -118,13 +118,10 @@ export default function StoryPhase({ onComplete, audioEnabled }) {
         
         <div className="story-text-section">
           <h2 className="story-title">{s.title}</h2>
-          <p className={`story-text ${textVis ? 'revealed' : ''}`}>{s.text}</p>
-          
-          <div className={`story-highlight ${hlVis ? 'visible' : ''}`}>
-            <span>💡</span>
-            <span className="story-highlight-text">{s.highlight}</span>
-            <span>💡</span>
-          </div>
+          <p 
+            className={`story-text ${textVis ? 'revealed' : ''}`}
+            dangerouslySetInnerHTML={{ __html: s.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}
+          />
         </div>
       </div>
 

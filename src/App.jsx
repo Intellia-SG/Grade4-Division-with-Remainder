@@ -7,6 +7,7 @@ import StoryPhase from './components/StoryPhase';
 import SimulatePhase from './components/SimulatePhase';
 import PlayPhase from './components/PlayPhase';
 import ReflectPhase from './components/ReflectPhase';
+import ModalPopup from './components/shared/ModalPopup';
 import { BADGES } from './utils/badgeEngine';
 
 const PHASES = ['intro', 'wonder', 'story', 'simulate', 'play', 'reflect'];
@@ -15,7 +16,7 @@ const JOURNEY_ITEMS = [
   { icon: '🔍', label: 'Wonder' },
   { icon: '📖', label: 'Story' },
   { icon: '🧪', label: 'Simulate' },
-  { icon: '🎮', label: 'Play' },
+  { icon: '🎮', label: 'Practice' },
   { icon: '📓', label: 'Reflect' },
 ];
 
@@ -41,8 +42,9 @@ export default function App() {
 
   const [simStationsComplete, setSimStationsComplete] = useState([false, false, false]);
 
-  // Badge notification toast state
+  // Badge notification toast & Modal state
   const [badgeToast, setBadgeToast] = useState(null);
+  const [showExitModal, setShowExitModal] = useState(false);
 
   // Load from local storage on mount
   useEffect(() => {
@@ -91,9 +93,15 @@ export default function App() {
   }, []);
 
   const goHome = useCallback(() => {
-    stopNarration();
-    setPhase('intro');
+    sounds.click();
+    setShowExitModal(true);
   }, []);
+
+  const handleConfirmExit = () => {
+    stopNarration();
+    setShowExitModal(false);
+    setPhase('intro');
+  };
 
   const handleResetProgress = () => {
     sounds.click();
@@ -288,6 +296,22 @@ export default function App() {
           />
         )}
       </div>
+
+      {/* Exit Confirmation Modal Popup */}
+      <ModalPopup
+        isOpen={showExitModal}
+        type="exit"
+        icon="🚪"
+        title="Return to Main Menu?"
+        message="Are you sure you want to return to the home map? Your current level progress will be saved."
+        primaryBtnText="Yes, Return to Map"
+        onPrimary={handleConfirmExit}
+        secondaryBtnText="Keep Playing"
+        onSecondary={() => setShowExitModal(false)}
+        onClose={() => setShowExitModal(false)}
+        audioText="Are you sure you want to return to the main menu?"
+        audioEnabled={audioEnabled}
+      />
     </>
   );
 }

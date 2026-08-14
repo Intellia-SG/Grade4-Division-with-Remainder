@@ -61,7 +61,7 @@ export default function SimulatePhase({ onComplete, audioEnabled, updateSimStati
           justifyContent: 'center', 
           marginBottom: '16px',
           width: '100%',
-          maxWidth: '500px'
+          maxWidth: '1000px'
         }}
       >
         {STATIONS.map((st) => (
@@ -70,8 +70,9 @@ export default function SimulatePhase({ onComplete, audioEnabled, updateSimStati
             className={`btn btn-sm ${activeStation === st.id ? 'btn-primary' : 'btn-outline'}`}
             style={{ 
               flex: 1, 
-              padding: '10px 4px', 
-              fontSize: '0.85rem',
+              padding: '12px 6px', 
+              fontSize: '1.05rem',
+              fontWeight: '700',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -79,14 +80,14 @@ export default function SimulatePhase({ onComplete, audioEnabled, updateSimStati
             }}
             onClick={() => setActiveStation(st.id)}
           >
-            <span style={{ fontSize: '1.25rem' }}>{st.icon}</span>
+            <span style={{ fontSize: '1.4rem' }}>{st.icon}</span>
             <span>{st.name} {simStationsComplete[st.id] ? '✅' : ''}</span>
           </button>
         ))}
       </div>
 
       {/* Main Glass Card container */}
-      <div className="glass-card" style={{ maxWidth: '650px', width: '100%', padding: '20px 24px' }}>
+      <div className="glass-card" style={{ maxWidth: '1000px', width: '100%', padding: '28px 36px' }}>
         {activeStation === 0 && (
           <SharingGridStation onStationComplete={handleStationComplete} />
         )}
@@ -104,16 +105,16 @@ export default function SimulatePhase({ onComplete, audioEnabled, updateSimStati
           className="btn btn-green btn-lg bounceIn"
           onClick={onComplete}
           id="simulate-continue-btn"
-          style={{ marginTop: '24px', width: '100%', maxWidth: '400px' }}
+          style={{ marginTop: '24px', width: '100%', maxWidth: '520px' }}
         >
-          🚀 Proceed to Play Phase!
+          🚀 Proceed to Practice Phase!
         </button>
       )}
 
       {/* Completion tracker message */}
       {!allDone && (
         <div style={{ marginTop: '16px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-          Solve all 3 sandbox stations to unlock the Play Phase! ({simStationsComplete.filter(Boolean).length}/3 completed)
+          Solve all 3 sandbox stations to unlock the Practice Phase! ({simStationsComplete.filter(Boolean).length}/3 completed)
         </div>
       )}
     </div>

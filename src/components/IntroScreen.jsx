@@ -14,9 +14,9 @@ export default function IntroScreen({
 
   const phases = [
     { id: 'wonder', name: 'Wonder', desc: 'A math mystery!', emoji: '🧐', done: phaseComplete?.wonder },
-    { id: 'story', name: 'Story', desc: "Farah's bakery order", emoji: '📖', done: phaseComplete?.story },
+    { id: 'story', name: 'Story', desc: "Fara's sweets", emoji: '📖', done: phaseComplete?.story },
     { id: 'simulate', name: 'Simulate', desc: 'Break it apart', emoji: '🧪', done: phaseComplete?.simulate },
-    { id: 'play', name: 'Play', desc: '100 challenges', emoji: '🎮', done: phaseComplete?.play },
+    { id: 'play', name: 'Practice', desc: '100 challenges', emoji: '🎮', done: phaseComplete?.play },
     { id: 'reflect', name: 'Reflect', desc: 'Quiz & review', emoji: '📓', done: phaseComplete?.reflect },
   ];
 
@@ -39,27 +39,7 @@ export default function IntroScreen({
         animation: 'fadeIn 0.6s ease'
       }}
     >
-      {/* Top Pill Badge */}
-      <div 
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '6px',
-          padding: '6px 18px',
-          borderRadius: '9999px',
-          background: 'rgba(255, 255, 255, 0.07)',
-          border: '1px solid rgba(255, 255, 255, 0.14)',
-          color: '#d3c7ff',
-          fontSize: '0.88rem',
-          fontWeight: '700',
-          marginBottom: '16px',
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
-          letterSpacing: '0.2px'
-        }}
-      >
-        ✨ Intellia SG • Grade 4 Math
-      </div>
-      
+
       {/* Main Title */}
       <h1 
         style={{

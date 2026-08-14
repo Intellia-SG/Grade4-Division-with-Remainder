@@ -20,7 +20,7 @@ export const BADGES = [
   {
     id: 'remainder_master',
     label: '🥇 Remainder Master',
-    description: 'Score 80%+ on Play phase',
+    description: 'Score 80%+ on Practice phase',
     icon: '👑',
     condition: (s) => {
       const totalCorrect = s.worldScores.reduce((sum, ws) => sum + (ws || 0), 0);

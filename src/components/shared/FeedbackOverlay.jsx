@@ -1,32 +1,21 @@
 import React from 'react';
+import ModalPopup from './ModalPopup';
 
 /**
  * Overlay modal indicating whether an answer was correct or incorrect.
  */
-export default function FeedbackOverlay({ isCorrect, explanation = '', onContinue }) {
+export default function FeedbackOverlay({ isCorrect, explanation = '', onContinue, audioEnabled = true }) {
   return (
-    <div className="feedback-overlay">
-      <div className={`feedback-content ${isCorrect ? 'correct' : 'wrong'}`}>
-        <div className="feedback-emoji">
-          {isCorrect ? '🌟' : '💡'}
-        </div>
-        <div className="feedback-message">
-          {isCorrect ? 'Amazing Job!' : 'Not Quite!'}
-        </div>
-        {explanation && (
-          <p className="feedback-sub">
-            {explanation}
-          </p>
-        )}
-        <button 
-          className="btn btn-secondary btn-sm" 
-          onClick={onContinue}
-          id="feedback-continue-btn"
-          style={{ width: '100%', marginTop: '8px' }}
-        >
-          {isCorrect ? 'Keep Rolling! 🚀' : 'Got it, let\'s try! 👍'}
-        </button>
-      </div>
-    </div>
+    <ModalPopup
+      isOpen={true}
+      type={isCorrect ? 'success' : 'error'}
+      icon={isCorrect ? '🌟' : '💡'}
+      title={isCorrect ? 'Awesome Job! 🎉' : 'Let\'s Review! 💡'}
+      message={explanation}
+      primaryBtnText={isCorrect ? 'Keep Rolling! 🚀' : 'Continue ➡️'}
+      onPrimary={onContinue}
+      audioText={isCorrect ? `Correct! ${explanation}` : `Let's learn: ${explanation}`}
+      audioEnabled={audioEnabled}
+    />
   );
 }

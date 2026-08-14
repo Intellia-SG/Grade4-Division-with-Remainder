@@ -3,7 +3,7 @@ import { shuffleArray } from './shuffle';
 
 // Emojis for Singapore MOE items
 const EMOJIS = ['🍬', '🥟', '🧁', '⭐', '🎈', '🍎', '🚗', '✏️', '📖', '⚽'];
-const CHARACTERS = ['Farah', 'Wei Ming', 'Priya', 'Raju', 'Aisha', 'Kai', 'Siti', 'John', 'Mei', 'Dev'];
+const CHARACTERS = ['Wei Ming', 'Wei Ming', 'Priya', 'Raju', 'Wei Ming', 'Kai', 'Aisha', 'John', 'Wei Ming', 'Dev'];
 const OBJECTS = ['sweets', 'buns', 'cupcakes', 'stickers', 'balloons', 'apples', 'toy cars', 'pencils', 'books', 'erasers'];
 
 /**

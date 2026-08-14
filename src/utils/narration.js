@@ -21,41 +21,41 @@ export function wonderDiscoverNarration() {
   ];
 }
 
-// Slides text matching Farah's sweets division
+// Slides text matching Fara's sweets division
 export const STORY_SLIDES_TEXTS = [
   {
-    title: "Farah's Recess Sweets",
-    text: "Farah has a bag of twenty-three colorful sweets. She wants to share them equally with her four friends during recess. Can she share them so everyone gets exactly the same amount?",
+    title: "Fara's Recess Sweets",
+    text: "**Fara** has a bag of **23 colorful sweets**. She wants to share them **equally** with her **4 friends** during recess. Can she share them so everyone gets exactly the same amount?",
     highlight: "Can we share 23 sweets equally among 4 friends?",
     mascotText: "Sharing equally is the key to division! 🍬"
   },
   {
     title: "Dealing the Sweets",
-    text: "Farah starts giving out sweets to her friends one by one. She deals a round, then another. Each of her four friends receives five sweets in total. That's a total of twenty sweets shared!",
+    text: "**Fara** starts giving out sweets to her friends one by one. She deals a round, then another. Each of her **4 friends** receives **5 sweets** in total. That's a total of **20 sweets shared**!",
     highlight: "4 friends × 5 sweets each = 20 sweets shared",
     mascotText: "That's multiplication: 4 times 5 is 20! 🍽️"
   },
   {
     title: "The Leftovers",
-    text: "Farah looks in her bag. There are only three sweets left! But she has four friends. She cannot give one sweet to everyone because there are not enough. These three sweets are leftovers.",
+    text: "**Fara** looks in her bag. There are only **3 sweets left**! But she has **4 friends**. She cannot give one sweet to everyone because there are not enough. These 3 sweets are **leftovers**.",
     highlight: "3 sweets left over, cannot make another equal round",
     mascotText: "We can't share these fairly without cutting them! 🔍"
   },
   {
     title: "Reframing as Remainder",
-    text: "In mathematics, when we share items equally and have leftovers that cannot complete another round, we call them the remainder! Farah shared twenty-three sweets among four friends, giving each friend five sweets, with a remainder of three.",
+    text: "In mathematics, when we share items equally and have leftovers that cannot complete another round, we call them the **remainder**! **Fara** shared **23 sweets** among **4 friends**, giving each friend **5 sweets**, with a **remainder of 3**.",
     highlight: "23 ÷ 4 = 5 remainder 3",
     mascotText: "The leftover is called the remainder! ➗"
   },
   {
     title: "Checking Our Math",
-    text: "We can check our division using multiplication and addition! Four friends times five sweets each is twenty sweets. Add the three leftover sweets, and we get twenty-three! It matches perfectly!",
+    text: "We can check our division using **multiplication and addition**! Four friends times five sweets each is **20 sweets**. Add the **3 leftover sweets**, and we get **23**! It matches perfectly!",
     highlight: "(5 × 4) + 3 = 23",
     mascotText: "Checking our work makes us super mathematicians! 🚀"
   },
   {
     title: "Let's Sandbox!",
-    text: "Now it's your turn to practice! We will explore sharing objects, building formal long division, and writing division sentences. Let's go practice in the sandbox!",
+    text: "Now it's your turn to practice! We will explore **sharing objects**, building **formal long division**, and writing **division sentences**. Let's go practice in the sandbox!",
     highlight: "Equal groups with remainders — let's simulate!",
     mascotText: "Ready when you are! Let's explore! ✨"
   }
@@ -64,8 +64,9 @@ export const STORY_SLIDES_TEXTS = [
 export function getStoryNarration(slideIndex) {
   const slide = STORY_SLIDES_TEXTS[slideIndex];
   if (!slide) return [];
+  const cleanText = slide.text.replace(/\*\*/g, '');
   return [
-    say(slide.text),
+    say(cleanText),
     emphasize(slide.highlight),
     say(slide.mascotText)
   ];

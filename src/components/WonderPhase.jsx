@@ -4,7 +4,7 @@ import { wonderNarration, wonderDiscoverNarration } from '../utils/narration';
 
 const WONDER_QUESTIONS = [
   {
-    question: "Farah has 23 sweets and 4 friends. Can she share them so everyone gets exactly the same?",
+    question: "Wei Ming has 23 sweets and 4 friends. Can he share them so everyone gets exactly the same?",
     subtext: "What do we do with the sweets that are left over?",
     emoji: "🍬",
     bgEmojis: ["🍬", "🤝", "🔢", "✨"],
@@ -16,7 +16,7 @@ const WONDER_QUESTIONS = [
     bgEmojis: ["🧁", "🍽️", "🔢", "💡"],
   },
   {
-    question: "Siti has 9 pencils. She wants to pack them into bags of 2. Can she pack all of them without leftovers?",
+    question: "Wei Ming has 9 pencils. He wants to pack them into bags of 2. Can he pack all of them without leftovers?",
     subtext: "Let's find out if there's a leftover pencil!",
     emoji: "✏️",
     bgEmojis: ["✏️", "🛍️", "🧮", "✨"],
