@@ -155,8 +155,8 @@ export default function ReflectPhase({ stats, onRestart, onGoHome, audioEnabled 
         
         <div className="reflect-card">
           <div className="reflect-mascot-row">
-            <div className="mascot thinking" style={{ width: 70, height: 70, fontSize: '2rem' }}>🤖</div>
-            <div className="speech-bubble" style={{ maxWidth: 280 }}>
+            <div className="mascot thinking" style={{ width: 70, height: 70, fontSize: '2rem', flexShrink: 0 }}>🤖</div>
+            <div className="speech-bubble" style={{ maxWidth: '480px', flex: 1 }}>
               Help me understand: {rq.q}
             </div>
           </div>

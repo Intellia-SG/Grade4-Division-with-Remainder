@@ -11,12 +11,7 @@ const elevenLabsCache = new Map();
 
 const ELEVENLABS_VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2';
 
-let audioMap = {};
-try {
-  import('./audioMap.js').then(module => {
-    audioMap = module.audioMap || {};
-  }).catch(() => {});
-} catch (e) { }
+import { audioMap } from './audioMap.js';
 
 const SPEECH_STYLES = {
   statement: { rate: 0.85, pitch: 1.15, volume: 0.95 },
@@ -88,9 +83,8 @@ export async function getAudioUrl(text, style) {
   return fetchPromise;
 }
 
-export function stopNarration() {
+function stopCurrentSpeech() {
   playId++;
-  currentQueue = null;
   if (typeof window !== 'undefined' && window.speechSynthesis) {
     window.speechSynthesis.cancel();
   }
@@ -104,11 +98,20 @@ export function stopNarration() {
   isSpeaking = false;
 }
 
-export function speak(text, enabled = true, style = 'statement') {
+export function stopNarration() {
+  currentQueue = null;
+  stopCurrentSpeech();
+}
+
+export function speak(text, enabled = true, style = 'statement', { preserveQueue = false } = {}) {
   return new Promise(async (resolve) => {
     if (!enabled || !text) { resolve(); return; }
 
-    stopNarration();
+    if (preserveQueue) {
+      stopCurrentSpeech();
+    } else {
+      stopNarration();
+    }
     const currentPlayId = playId;
     isSpeaking = true;
 
@@ -253,7 +256,7 @@ export function narrate(segments, enabled = true) {
       }
 
       if (segment.text && segment.text.trim()) {
-        await speak(segment.text, enabled, segment.style);
+        await speak(segment.text, enabled, segment.style, { preserveQueue: true });
       }
 
       if (segment.pause > 0 && !cancelled && currentQueue === queueId) {

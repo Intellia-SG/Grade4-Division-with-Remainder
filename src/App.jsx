@@ -206,14 +206,25 @@ export default function App() {
               const isActive = phaseIndex === stepIndex;
               const isDone = phaseComplete[PHASES[stepIndex]] || phaseIndex > stepIndex;
 
+              const targetPhase = PHASES[stepIndex];
+
               return (
                 <div key={i} className="journey-step-wrapper">
-                  <div className={`journey-step ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}`}>
+                  <button
+                    type="button"
+                    className={`journey-step ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}`}
+                    onClick={() => {
+                      sounds.click();
+                      stopNarration();
+                      setPhase(targetPhase);
+                    }}
+                    title={`Go to ${item.label}`}
+                  >
                     <div className="journey-step-dot">
                       {isDone ? '✓' : item.icon}
                     </div>
                     <div className="journey-step-label">{item.label}</div>
-                  </div>
+                  </button>
                   {i < JOURNEY_ITEMS.length - 1 && (
                     <div className={`journey-connector ${isDone ? 'filled' : ''}`} />
                   )}
